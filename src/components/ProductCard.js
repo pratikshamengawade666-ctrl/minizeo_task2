@@ -9,7 +9,10 @@ function ProductCard({ product }) {
 
   return (
     <div style={{ border: "1px solid gray", padding: "10px", margin: "10px" }}>
-      <img src={product.thumbnail} width="150" />
+     <img 
+  src={product.thumbnail} 
+  alt={product.title} 
+/>
       <h4>{product.title}</h4>
       <p>${product.price}</p>
 

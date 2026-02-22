@@ -5,23 +5,27 @@ export const CartContext = createContext();
 export const CartProvider = ({ children }) => {
   const [cart, setCart] = useState([]);
 
+  // ADD
   const addToCart = (product) => {
-    const existing = cart.find(item => item.id === product.id);
+    setCart(prevCart => {
+      const existing = prevCart.find(item => item.id === product.id);
 
-    if (existing) {
-      setCart(cart.map(item =>
-        item.id === product.id
-          ? { ...item, quantity: item.quantity + 1 }
-          : item
-      ));
-    } else {
-      setCart([...cart, { ...product, quantity: 1 }]);
-    }
+      if (existing) {
+        return prevCart.map(item =>
+          item.id === product.id
+            ? { ...item, quantity: item.quantity + 1 }
+            : item
+        );
+      }
+
+      return [...prevCart, { ...product, quantity: 1 }];
+    });
   };
 
+  // DECREASE (IMPORTANT FIX)
   const decreaseQuantity = (product) => {
-    setCart(
-      cart
+    setCart(prevCart =>
+      prevCart
         .map(item =>
           item.id === product.id
             ? { ...item, quantity: item.quantity - 1 }
